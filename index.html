@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e52335">
+<title>Cardápio Digital | DZ Vitrine</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f5f5;color:#242424;padding-bottom:100px}
+button{cursor:pointer;border:0}
+header{background:#fff}
+.top{height:190px;background:linear-gradient(#0002,#0005),url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000') center/cover;position:relative}
+.logo{position:absolute;bottom:-38px;left:18px;width:82px;height:82px;border:4px solid white;border-radius:18px;background:#eee;object-fit:cover}
+.store{padding:48px 18px 17px}
+.store h1{font-size:23px;margin-bottom:7px}
+.info{font-size:13px;color:#777;line-height:1.8}
+.open{color:#159447;font-weight:bold}
+.delivery{display:flex;gap:9px;margin-top:13px}
+.delivery span{background:#f1f1f1;padding:9px 12px;border-radius:8px;font-size:12px}
+.search{padding:12px 16px;background:white;position:sticky;top:0;z-index:5}
+.search input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:14px;outline:none}
+.banner{margin:15px 16px;background:linear-gradient(110deg,#d91f32,#ff5967);border-radius:13px;padding:20px;color:white;min-height:115px;display:flex;align-items:center;justify-content:space-between}
+.banner h2{font-size:20px;margin-bottom:7px}
+.banner p{font-size:13px}
+.banner strong{font-size:35px}
+section{padding:15px 16px}
+.section-title{font-size:19px;font-weight:bold;margin-bottom:14px}
+.highlights{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.highlights::-webkit-scrollbar{display:none}
+.feature{min-width:145px;background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0000000a}
+.feature img{width:100%;height:105px;object-fit:cover}
+.feature-info{padding:10px}
+.feature-info b{font-size:14px}
+.feature-info p{font-size:13px;color:#e52335;font-weight:bold;margin-top:7px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:4px 0 12px}
+.categories::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;background:white;border:1px solid #eee;padding:10px 15px;border-radius:20px;font-size:13px}
+.cat.active{background:#e52335;color:white;border-color:#e52335}
+.product{display:flex;gap:13px;background:white;padding:12px;border-radius:12px;margin-bottom:11px;min-height:112px}
+.product-info{flex:1}
+.product-info h3{font-size:15px;margin:4px 0 7px}
+.product-info p{font-size:12px;color:#888;line-height:1.4}
+.price{font-size:15px;color:#e52335;font-weight:bold;margin-top:9px}
+.product img{width:105px;height:100px;object-fit:cover;border-radius:9px}
+.add{background:#fff0f1;color:#e52335;font-size:19px;font-weight:bold;width:29px;height:29px;border-radius:50%;margin-top:7px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between}
+.empty{text-align:center;color:#999;padding:25px}
+.cartbar{position:fixed;bottom:0;left:0;right:0;padding:12px 16px;background:white;box-shadow:0 -3px 15px #0001;z-index:10}
+.cartbutton{width:100%;background:#e52335;color:white;border-radius:10px;padding:16px;font-size:15px;font-weight:bold;display:flex;justify-content:space-between}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:flex-end}
+.modal.show{display:flex}
+.modal-content{background:white;width:100%;border-radius:18px 18px 0 0;padding:22px;max-height:90vh;overflow:auto}
+.modal-content h2{margin-bottom:15px}
+.cartline{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;font-size:14px}
+.field{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;margin-top:10px;font-size:14px}
+.finish{width:100%;background:#159447;color:white;padding:15px;border-radius:10px;font-weight:bold;margin-top:15px}
+.close{float:right;background:#eee;padding:8px 12px;border-radius:8px}
+footer{text-align:center;padding:25px;color:#aaa;font-size:11px}
+@media(min-width:700px){body{max-width:650px;margin:auto}.cartbar{max-width:650px;left:50%;transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<img class="logo" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=300" alt="Logo">
+</div>
+<div class="store">
+<h1>Nome do seu estabelecimento</h1>
+<div class="info">⭐ 4,8 (120 avaliações) · 30–45 min</div>
+<div class="info">Entrega a partir de R$ 5,00</div>
+<div class="info open">● Loja aberta</div>
+<div class="delivery">
+<span>🛵 Delivery</span>
+<span>🏪 Retirada no local</span>
+</div>
+</div>
+</header>
+
+<div class="search">
+<input id="search" placeholder="🔍 Buscar no cardápio..." oninput="renderProducts()">
+</div>
+
+<div class="banner">
+<div><h2>Ofertas especiais!</h2><p>Peça agora e aproveite nossas delícias.</p></div>
+<strong>🔥</strong>
+</div>
+
+<section>
+<div class="section-title">⭐ Mais pedidos</div>
+<div class="highlights" id="highlights"></div>
+</section>
+
+<section>
+<div class="section-title">Nosso cardápio</div>
+<div class="categories" id="categories"></div>
+<div id="products"></div>
+</section>
+
+<footer>Criado por DZ Vitrine · @dz19oficial</footer>
+
+<div class="cartbar">
+<button class="cartbutton" onclick="openCart()">
+<span>🛒 Meu pedido (<span id="count">0</span>)</span>
+<span id="total">R$ 0,00</span>
+</button>
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<button class="close" onclick="closeCart()">Fechar ✕</button>
+<h2>🛒 Meu pedido</h2>
+<div id="cartitems"></div>
+<div style="font-weight:bold;text-align:right;margin-top:15px" id="carttotal">Total: R$ 0,00</div>
+<input class="field" id="customer" placeholder="Seu nome">
+<select class="field" id="deliveryType">
+<option value="Delivery">Delivery</option>
+<option value="Retirada no local">Retirada no local</option>
+</select>
+<input class="field" id="address" placeholder="Endereço para entrega">
+<input class="field" id="reference" placeholder="Ponto de referência">
+<textarea class="field" id="notes" placeholder="Observações"></textarea>
+<button class="finish" onclick="finishOrder()">Finalizar pedido pelo WhatsApp</button>
+</div>
+</div>
+
+<script>
+const WHATSAPP = "5598981887951";
+
+const productsData = [
+{name:"Hambúrguer especial",desc:"Pão, carne, queijo, salada e molho especial.",price:25,category:"Hambúrgueres",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"},
+{name:"X-Bacon",desc:"Hambúrguer artesanal com bacon e queijo.",price:28,category:"Hambúrgueres",img:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=400"},
+{name:"Cachorro-quente",desc:"Pão, salsicha, molho e acompanhamentos.",price:15,category:"Lanches",img:"https://images.unsplash.com/photo-1612392062631-94dd858cba88?w=400"},
+{name:"Batata frita",desc:"Porção crocante e deliciosa.",price:12,category:"Porções",img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400"},
+{name:"Pizza especial",desc:"Massa, queijo e ingredientes selecionados.",price:35,category:"Pizzas",img:"https://images.unsplash.com/photo- pizza-?w=400"},
+{name:"Refrigerante lata",desc:"Lata gelada 350ml.",price:7,category:"Bebidas",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400"}
+];
+
+let cart=[];
+let activeCategory="Todos";
+
+const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+function renderCategories(){
+ const cats=["Todos",...new Set(productsData.map(p=>p.category))];
+ document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${activeCategory===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`).join("");
+}
+function setCategory(c){activeCategory=c;renderCategories();renderProducts()}
+function renderProducts(){
+ const term=document.getElementById("search").value.toLowerCase();
+ const filtered=productsData.filter(p=>(activeCategory==="Todos"||p.category===activeCategory)&&(p.name+" "+p.desc).toLowerCase().includes(term));
+ document.getElementById("products").innerHTML=filtered.length?filtered.map((p,i)=>{
+ const index=productsData.indexOf(p);
+ return `<div class="product"><div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${index})">+</button></div></div><img src="${p.img}" onerror="this.style.display='none'"></div>`;
+ }).join(""):'<div class="empty">Nenhum produto encontrado.</div>';
+}
+function renderHighlights(){
+ document.getElementById("highlights").innerHTML=productsData.slice(0,4).map((p,i)=>`<div class="feature"><img src="${p.img}"><div class="feature-info"><b>${p.name}</b><p>${money(p.price)}</p><button class="add" onclick="addToCart(${i})">+</button></div></div>`).join("");
+}
+function addToCart(i){let item=cart.find(x=>x.index===i);if(item)item.qty++;else cart.push({index:i,qty:1});updateCart()}
+function updateCart(){
+ let count=cart.reduce((s,x)=>s+x.qty,0);
+ let total=cart.reduce((s,x)=>s+productsData[x.index].price*x.qty,0);
+ document.getElementById("count").textContent=count;
+ document.getElementById("total").textContent=money(total);
+}
+function openCart(){
+ document.getElementById("modal").classList.add("show");
+ document.getElementById("cartitems").innerHTML=cart.length?cart.map(x=>`<div class="cartline"><span>${x.qty}x ${productsData[x.index].name}</span><b>${money(productsData[x.index].price*x.qty)}</b></div>`).join(""):"Seu carrinho está vazio.";
+ let total=cart.reduce((s,x)=>s+productsData[x.index].price*x.qty,0);
+ document.getElementById("carttotal").textContent="Total: "+money(total);
+}
+function closeCart(){document.getElementById("modal").classList.remove("show")}
+function finishOrder(){
+ if(!cart.length)return alert("Adicione algum produto ao pedido.");
+ const name=document.getElementById("customer").value.trim();
+ if(!name)return alert("Informe seu nome.");
+ const type=document.getElementById("deliveryType").value;
+ const address=document.getElementById("address").value.trim();
+ if(type==="Delivery"&&!address)return alert("Informe seu endereço.");
+ const total=cart.reduce((s,x)=>s+productsData[x.index].price*x.qty,0);
+ let msg="*NOVO PEDIDO*%0A%0A";
+ msg+="Nome: "+name+"%0A";
+ msg+="Tipo: "+type+"%0A";
+ if(type==="Delivery")msg+="Endereço: "+address+"%0A";
+ msg+="Referência: "+document.getElementById("reference").value+"%0A%0A";
+ msg+="*ITENS:*%0A";
+ cart.forEach(x=>msg+=x.qty+"x "+productsData[x.index].name+" - "+money(productsData[x.index].price*x.qty)+"%0A");
+ msg+="%0A*TOTAL: "+money(total)+"*%0A";
+ msg+="Observações: "+document.getElementById("notes").value;
+ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(decodeURIComponent(msg)),"_blank");
+}
+renderCategories();
+renderProducts();
+renderHighlights();
+updateCart();
+</script>
+</body>
+</html>
